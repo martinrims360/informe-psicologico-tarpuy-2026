@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe Psicológico Anual 2027 · I.E. Tarpuy</title>
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="hero"><i class="o o1"></i><i class="o o2"></i><svg class="pat" aria-hidden="true"><defs><pattern id="psi" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#B5F0B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(10 10) scale(1.3)"><path d="M8 6v8a6 6 0 0 0 12 0V6M14 4v22M10 26h8"/></g><g transform="translate(80 8) scale(1.3)"><path d="M14 6v16M14 8c-4-3-8 0-7 4-3 1-2 6 1 6 0 3 5 4 6 1M14 8c4-3 8 0 7 4 3 1 2 6-1 6 0 3-5 4-6 1"/></g><g transform="translate(42 78) scale(1.3)"><path d="M14 22s-7-4.5-7-9.5A4 4 0 0 1 14 10a4 4 0 0 1 7 2.5C21 17.5 14 22 14 22z"/></g><g transform="translate(108 80) scale(1.3)"><path d="M5 6h18v12H12l-5 4v-4H5z"/></g><g transform="translate(6 112) scale(1.3)"><path d="M14 4a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM11 21h6"/></g></g></pattern></defs><rect width="100%" height="100%" fill="url(#psi)"/></svg><svg class="wave" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path class="w1" fill="#3F83E0" fill-opacity=".9" d="M0 62Q360 12 720 62T1440 62T2160 62T2880 62V130H0z"/><path class="w2" fill="#9FE3A0" d="M0 88Q360 130 720 88T1440 88T2160 88T2880 88V130H0z"/><path class="w3" fill="#F1F9FD" d="M0 112Q360 90 720 112T1440 112T2160 112T2880 112V130H0z"/></svg><div class="wrap">
+ <div>
+  <h1>Informe Psicológico Anual 2027</h1>
+  <p>La Institución Educativa Tarpuy, a través del Área de Psicología, a cargo de la Lic. Nicolt Mena Rojas, les da la más cordial bienvenida a esta plataforma digital, habilitada para que los padres de familia puedan acceder y visualizar el Informe Psicológico Anual 2027 de sus hijos.</p>
+  <p>Agradecemos su confianza y compromiso con el bienestar y desarrollo integral de nuestros estudiantes.</p>
+ </div>
+ <div class="logos"><div class="badge"><img src="img/logo.png" alt="Logo I.E. Tarpuy"></div><div class="badge psi"><img src="img/psicologia.png" alt="Área de Psicología"></div></div>
+</div></header>
+<main>
+ <section class="intro card">
+  <h2>¿De qué trata el informe?</h2>
+  <div><p>El Informe Psicológico Anual resume el seguimiento que realizó el Área de Psicología durante el año: cómo se desenvuelve su hijo o hija en lo emocional, lo social y en su convivencia escolar, sus fortalezas y las recomendaciones para seguir apoyándolo desde casa y desde el colegio.</p>
+  <p>Es un documento confidencial, de uso exclusivo de los padres de familia o apoderados.</p></div>
+ </section>
+ <section class="pasos">
+  <div class="paso"><b>1</b><h3>Busca a tu hijo o hija</h3><p>Con el DNI o con apellidos y nombres.</p></div>
+  <div class="paso"><b>2</b><h3>Lee el informe</h3><p>Se muestra aquí mismo, completo.</p></div>
+  <div class="paso"><b>3</b><h3>Confirma y descarga</h3><p>Marca que lo leíste y baja tu copia en PDF.</p></div>
+ </section>
+ <section class="consulta card">
+  <h2>Consulta el informe de tu hijo o hija</h2>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-m="dni">Por DNI</button><button role="tab" aria-selected="false" data-m="q">Por apellidos y nombres</button></div>
+  <form id="f" class="row"><input id="v" type="text" inputmode="numeric" maxlength="8" placeholder="DNI del estudiante (8 dígitos)" required><button class="btn" id="go">Buscar informe</button></form>
+  <div id="msg" class="msg hidden" role="status"></div>
+  <div id="picks"></div>
+  <div id="res" class="hidden">
+   <div class="alumno">
+    <div><small>DNI</small><b id="rd"></b></div><div><small>Grado</small><b id="rg"></b></div><div><small>Aula</small><b id="ra"></b></div>
+    <div class="ancho"><small>Estudiante</small><b id="rn"></b></div>
+   </div>
+   <div id="doc"><iframe id="pdf" title="Informe psicológico"></iframe>
+    <p><a id="ext" target="_blank" rel="noopener">Abrir el informe en una pestaña nueva</a> (útil si usa celular)</p>
+    <div class="firma"><label><input type="checkbox" id="ok"> He leído el documento correctamente</label><button class="btn verde" id="dl" disabled>Descargar PDF</button></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>I.E. Tarpuy · Área de Psicología · Serere pacis et csientia, beati orbi est</footer>
+<script>
+const $=s=>document.querySelector(s);let mode='dni',cur=null;
+const msg=(t,ok)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(ok?' ok':'')+(t?'':' hidden')};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ const v=$('#v');v.value='';v.maxLength=mode==='dni'?8:80;v.inputMode=mode==='dni'?'numeric':'text';
+ v.placeholder=mode==='dni'?'DNI del estudiante (8 dígitos)':'Ej: Pérez García Juan Carlos';reset()});
+function reset(){msg('');$('#picks').innerHTML='';$('#res').classList.add('hidden');$('#pdf').removeAttribute('src')}
+$('#f').onsubmit=async e=>{e.preventDefault();reset();$('#go').disabled=true;
+ try{const r=await fetch('/api/buscar?'+new URLSearchParams(mode==='dni'?{dni:$('#v').value.trim()}:{q:$('#v').value}));
+  const d=await r.json();if(!r.ok)return msg(d.error);
+  if(!d.length)return msg('No encontramos al estudiante. Revisa los datos o comunícate con el Área de Psicología.');
+  if(d.length===1)return show(d[0]);
+  msg('Encontramos varios estudiantes. Elige el correcto:',true);
+  $('#picks').innerHTML='';d.forEach(s=>{const b=document.createElement('button');b.className='pick';b.type='button';
+   b.textContent=`${s.apellidos}, ${s.nombres} — ${s.grado}, aula ${s.aula}`;b.onclick=()=>{reset();show(s)};$('#picks').append(b)});
+ }catch{msg('No pudimos conectar. Intenta nuevamente.')}finally{$('#go').disabled=false}};
+function show(s){cur=s;$('#rd').textContent=s.dni;$('#rn').textContent=`${s.nombres} ${s.apellidos}`;$('#rg').textContent=s.grado;$('#ra').textContent=s.aula;
+ $('#res').classList.remove('hidden');$('#ok').checked=false;$('#dl').disabled=true;
+ $('#doc').classList.toggle('hidden',!s.disponible);
+ if(!s.disponible)return msg('El informe de este estudiante aún no está disponible. Consulta más adelante.');
+ const u='/api/informe/'+s.id;$('#pdf').src=u+'#toolbar=0';$('#ext').href=u}
+$('#ok').onchange=async e=>{if(!e.target.checked)return $('#dl').disabled=true;
+ const r=await fetch('/api/leido/'+cur.id,{method:'POST'});$('#dl').disabled=!r.ok;if(!r.ok)msg('No se pudo registrar la lectura. Intenta de nuevo.')};
+$('#dl').onclick=()=>location.href='/api/descargar/'+cur.id;
+</script></body></html>
