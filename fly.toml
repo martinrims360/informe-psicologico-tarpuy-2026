@@ -1,12 +1,20 @@
-app = "tarpuy-psicologia"
-primary_region = "scl"
+# fly.toml app configuration file generated for informe-psicologico-tarpuy-2026 on 2026-12-01T18:40:28Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'informe-psicologico-tarpuy-2026'
+primary_region = 'gru'
+
+[build]
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
+
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
