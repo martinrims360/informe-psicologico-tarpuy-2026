@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel administrador · Informe Psicológico</title><meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="hero" style="padding-bottom:90px"><i class="o o1"></i><i class="o o2"></i><svg class="pat" aria-hidden="true"><defs><pattern id="psi" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#B5F0B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(10 10) scale(1.3)"><path d="M8 6v8a6 6 0 0 0 12 0V6M14 4v22M10 26h8"/></g><g transform="translate(80 8) scale(1.3)"><path d="M14 6v16M14 8c-4-3-8 0-7 4-3 1-2 6 1 6 0 3 5 4 6 1M14 8c4-3 8 0 7 4 3 1 2 6-1 6 0 3-5 4-6 1"/></g><g transform="translate(42 78) scale(1.3)"><path d="M14 22s-7-4.5-7-9.5A4 4 0 0 1 14 10a4 4 0 0 1 7 2.5C21 17.5 14 22 14 22z"/></g><g transform="translate(108 80) scale(1.3)"><path d="M5 6h18v12H12l-5 4v-4H5z"/></g><g transform="translate(6 112) scale(1.3)"><path d="M14 4a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM11 21h6"/></g></g></pattern></defs><rect width="100%" height="100%" fill="url(#psi)"/></svg><svg class="wave" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path class="w1" fill="#3F83E0" fill-opacity=".9" d="M0 62Q360 12 720 62T1440 62T2160 62T2880 62V130H0z"/><path class="w2" fill="#9FE3A0" d="M0 88Q360 130 720 88T1440 88T2160 88T2880 88V130H0z"/><path class="w3" fill="#F1F9FD" d="M0 112Q360 90 720 112T1440 112T2160 112T2880 112V130H0z"/></svg><div class="wrap"><div><h1>Panel administrador</h1><p>Área de Psicología · Informe Psicológico Anual 2027</p></div>
+<div class="logos"><div class="badge"><img src="img/logo.png" alt="Tarpuy" style="height:90px"></div><div class="badge psi" style="margin-top:40px"><img src="img/psicologia.png" alt="Psicología"></div></div></div></header>
+<main>
+ <section id="login" class="card" style="max-width:460px;margin:0 auto"><h2>Ingresar</h2>
+  <form id="lf" class="row"><input type="password" id="pw" placeholder="Contraseña" required><button class="btn">Entrar</button></form><div id="lm" class="msg hidden"></div></section>
+ <div id="panel" class="hidden">
+  <div class="row" style="justify-content:flex-end"><button class="btn sec" id="out">Cerrar sesión</button></div>
+  <div class="stats"><div><b id="s1">0</b>Estudiantes</div><div><b id="s2">0</b>Con informe</div><div><b id="s3">0</b>Lecturas confirmadas</div></div>
+  <div class="grid2">
+   <section class="card"><h3>1. Subir estudiantes</h3>
+    <p>Excel o CSV con las columnas <b>DNI, APELLIDOS, NOMBRES, NIVEL, GRADO, AULA</b>. Nivel: Inicial (3, 4, 5), Primaria (1 a 6) o Secundaria (1 a 5). Si el DNI ya existe, se actualizan sus datos.</p>
+    <p><a href="/api/admin/plantilla">Descargar plantilla</a></p>
+    <div class="row"><input type="file" id="fx" accept=".xlsx,.xls,.csv"><button class="btn" id="bx">Subir lista</button></div><div id="mx" class="msg hidden"></div></section>
+   <section class="card"><h3>2. Subir informes (PDF o Word)</h3>
+    <p>Un archivo por estudiante, en <b>PDF o Word (.docx)</b>. El sistema lee el número de DNI (8 dígitos) que aparezca en el nombre, por ejemplo <b>12345678.pdf</b>, <b>12345678.docx</b> o <b>12345678.docx.pdf</b>. Los Word se convierten automáticamente a PDF al subirlos, conservando su formato. Puedes elegir varios a la vez (hasta 60 por envío, 8 MB cada uno).</p>
+    <div class="row"><input type="file" id="fp" accept=".pdf,.doc,.docx" multiple><button class="btn verde" id="bp">Subir informes</button></div><div id="mp" class="msg hidden"></div></section>
+  </div>
+  <section class="card" style="margin-top:20px"><h3>Estudiantes</h3>
+   <input type="text" id="q" placeholder="Buscar por DNI, apellidos o nombres" style="width:100%;margin-bottom:12px">
+   <div class="tw"><table><thead><tr><th>DNI</th><th>Estudiante</th><th>Grado</th><th>Aula</th><th>Informe</th><th>Leído</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section>
+ </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const m=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='msg'+(ok?' ok':'')};
+const api=async(u,o)=>{const r=await fetch(u,o);const d=await r.json().catch(()=>({}));if(r.status===401&&u!=='/api/admin/login')enter(false);return{ok:r.ok,d}};
+function enter(on){$('#login').classList.toggle('hidden',on);$('#panel').classList.toggle('hidden',!on);if(on){stats();list()}}
+$('#lf').onsubmit=async e=>{e.preventDefault();const r=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value})});
+ r.ok?enter(true):m('#lm',r.d.error||'No se pudo ingresar')};
+$('#out').onclick=async()=>{await api('/api/admin/logout',{method:'POST'});enter(false)};
+async function stats(){const r=await api('/api/admin/resumen');if(r.ok){$('#s1').textContent=r.d.total;$('#s2').textContent=r.d.con_informe;$('#s3').textContent=r.d.leidos}}
+async function list(){const r=await api('/api/admin/estudiantes?q='+encodeURIComponent($('#q').value));if(!r.ok)return;
+ $('#tb').innerHTML='';r.d.forEach(s=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${s.dni}</td><td></td><td>${s.grado}</td><td>${s.aula}</td><td>${s.disponible?'PDF':'Falta'}</td><td>${s.leido?'Sí':'—'}</td><td><button class="btn sec" style="padding:4px 12px">Eliminar</button></td>`;
+  tr.children[1].textContent=`${s.apellidos}, ${s.nombres}`;
+  tr.querySelector('button').onclick=async()=>{if(confirm('¿Eliminar a este estudiante y su informe?')){await api('/api/admin/estudiantes/'+s.id,{method:'DELETE'});stats();list()}};
+  $('#tb').append(tr)})}
+let t;$('#q').oninput=()=>{clearTimeout(t);t=setTimeout(list,300)};
+$('#bx').onclick=async()=>{const f=$('#fx').files[0];if(!f)return m('#mx','Elige un archivo primero.');
+ const fd=new FormData();fd.append('archivo',f);const r=await api('/api/admin/estudiantes',{method:'POST',body:fd});
+ if(!r.ok)return m('#mx',r.d.error||'Error al subir');
+ m('#mx',`Importados: ${r.d.importados}.`+(r.d.totalErrores?` Filas con datos inválidos: ${r.d.totalErrores} (filas ${r.d.filasConError.join(', ')}).`:''),!r.d.totalErrores);stats();list()};
+$('#bp').onclick=async()=>{const fs=[...$('#fp').files];if(!fs.length)return m('#mp','Elige uno o más archivos.');
+ $('#bp').disabled=true;const x={subidos:0,sinEstudiante:[],invalidos:[],sinDni:[]};
+ for(let i=0;i<fs.length;i++){m('#mp',`Procesando ${i+1} de ${fs.length}… (los Word se convierten a PDF, puede tardar unos segundos)`,true);
+  const fd=new FormData();fd.append('pdfs',fs[i]);const r=await api('/api/admin/informes',{method:'POST',body:fd});
+  if(!r.ok){x.invalidos.push(fs[i].name+' (error)');continue}
+  x.subidos+=r.d.subidos;['sinEstudiante','invalidos','sinDni'].forEach(k=>x[k].push(...r.d[k]))}
+ $('#bp').disabled=false;
+ m('#mp',`Subidos: ${x.subidos}.`+(x.sinEstudiante.length?` Sin estudiante con ese DNI: ${x.sinEstudiante.join(', ')}.`:'')+(x.invalidos.length?` No se pudieron procesar: ${x.invalidos.join(', ')}.`:'')+(x.sinDni.length?` Sin DNI en el nombre: ${x.sinDni.join(', ')}.`:''),!x.sinEstudiante.length&&!x.invalidos.length&&!x.sinDni.length);stats();list()};
+api('/api/admin/resumen').then(r=>enter(r.ok));
+</script></body></html>
